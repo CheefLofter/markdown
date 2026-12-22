@@ -1,7 +1,7 @@
+import { escapeHTML,escapeURL } from "./escaper";
 import { tokenizer, TokenType } from "./tokenizer";
 import type { Token } from "./tokenizer";
 import { fxParser } from "./fx_parser";
-
 import { appendFile } from 'node:fs/promises';
 import LineByLine from "n-readlines";
 
@@ -66,9 +66,9 @@ function parser(line: string): string {
         case TokenType.H6:
             return `<h6>${fxParser(token.value[0]!)}</h6>`;
         case TokenType.URL:
-            return `<a href="${token.value[0]}">${fxParser(token.value[1]!)}</a>`;
+            return `<a href="${escapeURL(token.value[0])}">${fxParser(token.value[1]!)}</a>`;
         case TokenType.Img:
-            return `<img src="${token.value[0]}" alt="${token.value[1]}">`;
+            return `<img src="${escapeURL(token.value[0])}" alt="${fxParser(token.value[1]!)}}">`;
         case TokenType.Text:
             return `<p>${fxParser(line)}</p>`;
         case TokenType.Seperator:
