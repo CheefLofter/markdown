@@ -8,7 +8,16 @@
 // "	&quot;
 // '	&#39;
 //
+// remove links eg (javascript:alert('xss'))/ remove these
+//
+// &	&amp;
+// <	&lt;
+// >	&gt;
+// "	&quot;
+// '	&#39;
+//
 // remove links eg (javascript:alert('xss'))
+// only allow http, https, mailto
 // only allow http, https, mailto
 
 
@@ -41,8 +50,9 @@ function escapeHTML(text: string): string {
 }
 
 function escapeURL(url: string | undefined): string {
+
     if (url && (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:'))) {
-        return url;
+        return escapeHTML(url);
     } else {
         return '#';
     }

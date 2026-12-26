@@ -68,7 +68,7 @@ function parser(line: string): string {
         case TokenType.URL:
             return `<a href="${escapeURL(token.value[0])}">${fxParser(token.value[1]!)}</a>`;
         case TokenType.Img:
-            return `<img src="${escapeURL(token.value[0])}" alt="${fxParser(token.value[1]!)}}">`;
+            return `<img src="${escapeURL(token.value[0])}" alt="${fxParser(token.value[1]!)}">`;
         case TokenType.Text:
             return `<p>${fxParser(line)}</p>`;
         case TokenType.Seperator:
