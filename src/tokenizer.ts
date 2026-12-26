@@ -166,7 +166,7 @@ export function tokenizer(line: string): Token {
         if (src[0] == "(") {
             src.shift();
             roundbrak[0] = true;
-            while (src[0] != ")" && src.length != 1) {
+            while (src[0] != ")" && src.length > 1) {
                 link += src[0];
                 src.shift();
             }
