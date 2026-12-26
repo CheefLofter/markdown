@@ -78,7 +78,7 @@ function parser(line: string): string {
         case TokenType.Uoli:
             return `<ul><li>${fxParser(token.value[0]!)}</li></ul>`;
         case TokenType.Oli:
-            return `<ol start="${fxParser(token.value[0]!)}"><li>${token.value[1]!}</li></ol>`;
+            return `<ol start="${fxParser(token.value[0]!)}"><li>${fxParser(token.value[1]!)}</li></ol>`;
         case TokenType.Empty:
             return "";
         default:

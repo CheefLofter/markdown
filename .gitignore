@@ -1,7 +1,7 @@
 
 test.md
 output.html
-
+./xss-test-payloads.md
 # dependencies (bun install)
 node_modules
 build

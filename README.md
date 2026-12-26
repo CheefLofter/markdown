@@ -1,13 +1,10 @@
-# **WIP**
 
-# dumb-markdown
 
-- a simple markup language inspired from markdown.
+# markdown
+
+- a simple markdown parser.
 - written is Typescript
 
-## current ststus
-
-- converts various headings, simple text, links to html 
 
 
 To install dependencies:

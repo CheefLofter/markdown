@@ -1,8 +1,10 @@
+import { escapeHTML } from "./escaper";
 
 
 export function fxParser(text: string): string {
 
-    let src = text.trim().split("");
+    let safeText = escapeHTML(text);
+    let src = safeText.trim().split("");
     let fHTML = "";
 
 
